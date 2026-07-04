@@ -1,0 +1,114 @@
+{
+  "name": "javadoc-auto-generator",
+  "displayName": "JavaDoc Auto Generator",
+  "description": "Automatically generates professional JavaDoc comments for Java methods, constructors, and fields using fully offline static code analysis. No cloud services, no APIs, no internet access required.",
+  "version": "1.0.0",
+  "publisher": "HarshithRaj",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "java",
+    "javadoc",
+    "documentation",
+    "comment generator",
+    "offline"
+  ],
+  "activationEvents": [
+    "onLanguage:java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "javadocAutoGenerator.generate",
+        "title": "JavaDoc Auto Generator: Generate JavaDoc for Method",
+        "category": "JavaDoc Auto Generator"
+      },
+      {
+        "command": "javadocAutoGenerator.generateForFile",
+        "title": "JavaDoc Auto Generator: Generate JavaDoc for All Methods in File",
+        "category": "JavaDoc Auto Generator"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "javadocAutoGenerator.generate",
+        "key": "ctrl+alt+j",
+        "mac": "cmd+alt+j",
+        "when": "editorTextFocus && editorLangId == java"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == java",
+          "command": "javadocAutoGenerator.generate",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JavaDoc Auto Generator",
+      "properties": {
+        "javadocAutoGenerator.authorTag": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include an @author tag in generated JavaDoc (author name left blank for the user to fill in)."
+        },
+        "javadocAutoGenerator.sinceTag": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include a @since tag in generated JavaDoc."
+        },
+        "javadocAutoGenerator.overwriteExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, regenerates and replaces an existing JavaDoc comment above the method instead of skipping it."
+        },
+        "javadocAutoGenerator.wrapLength": {
+          "type": "number",
+          "default": 100,
+          "description": "Maximum line length before description text wraps to a new JavaDoc line."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "pretest": "npm run compile && npm run lint",
+    "test": "mocha",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3",
+    "vsce": "^2.15.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HarshithRajbangera/javadoc-auto-generator"
+  },
+  "bugs": {
+    "url": "https://github.com/HarshithRajbangera/javadoc-auto-generator/issues"
+  },
+  "homepage": "https://github.com/HarshithRajbangera/javadoc-auto-generator#readme"
+}
