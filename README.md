@@ -48,7 +48,7 @@ public int addNumbers(int a, int b) {
 }
 ```
 
-`Ctrl+Alt+J` produces:
+`Ctrl+SHIFT+Alt+J` produces:
 
 ```java
 /**

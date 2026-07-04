@@ -2,7 +2,7 @@
   "name": "javadoc-auto-generator",
   "displayName": "JavaDoc Auto Generator",
   "description": "Automatically generates professional JavaDoc comments for Java methods, constructors, and fields using fully offline static code analysis. No cloud services, no APIs, no internet access required.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "HarshithRaj",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -42,8 +42,8 @@
     "keybindings": [
       {
         "command": "javadocAutoGenerator.generate",
-        "key": "ctrl+alt+j",
-        "mac": "cmd+alt+j",
+        "key": "ctrl+shift+alt+j",
+        "mac": "cmd+shift+alt+j",
         "when": "editorTextFocus && editorLangId == java"
       }
     ],
